@@ -34,3 +34,36 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Proxying a local Flask backend (BFF)
+
+This project includes an example server-side proxy to forward requests to a local Flask backend so the frontend and backend appear to share the same origin (no CORS needed).
+
+Files added:
+- `src/app/api/flask-proxy/route.ts` — proxy route that forwards requests to the backend configured by `API_INTERNAL_URL` (defaults to `http://localhost:5000`).
+- `src/app/flask-example/page.tsx` — client example page that calls `/api/flask-proxy/api/status`.
+
+Dev instructions:
+
+1. Start your Flask backend (example assumes it runs on port 5000):
+
+```bash
+# from the repo root
+python PythonProject24/Execution/app.py
+```
+
+2. Install and run the Next.js app:
+
+```bash
+cd webmaping
+npm install
+npm run dev
+```
+
+3. Open `http://localhost:3000/flask-example` to see the proxied response.
+
+Configuration:
+- Set the environment variable `API_INTERNAL_URL` when building/starting Next to point to your backend (useful in production), e.g. `API_INTERNAL_URL=https://api.example.com npm run start`.
+
+Notes:
+- The proxy forwards headers and body; it preserves cookies when used with credentials. For production prefer a reverse-proxy (nginx) or platform routing for performance and security.

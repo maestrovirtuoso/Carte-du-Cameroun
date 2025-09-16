@@ -1,9 +1,7 @@
 import { AppSidebar } from "@/components/app-sidebar";
-import Map1 from "@/components/Map-components/Map1";
-import Map2 from "@/components/Map-components/MapZoom";
-import Map3 from "@/components/Map-components/Map3";
-import Map4 from "@/components/Map-components/Map4";
-import Map from "@/components/Map-components/Map";
+import CameroonMap from  "@/components/Com-Map/CameroonMap"
+import LeafletPolygonMap from "@/components/LeafletPolygonMap"
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -12,6 +10,12 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 import { Separator } from "@/components/ui/separator";
 import {
@@ -24,39 +28,34 @@ export default function Page() {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset className="h-full"> {/* SidebarInset occupe toute la hauteur */}
-        {/* Header */}
-        <header className="flex h-16 shrink-0 items-center gap-2 bg-gray-50 px-4 shadow-sm">
-          <div className="flex items-center gap-2">
-            <SidebarTrigger className="-ml-1" />
-            <Separator orientation="vertical" className="mr-2 h-4" />
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem className="hidden md:block">
-                  <BreadcrumbLink href="#" className="text-sm text-gray-600">
-                    Building Your Application
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="hidden md:block" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-sm font-medium text-gray-800">
-                    Data Fetching
-                  </BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-        </header>
+        <SidebarInset className="h-screen flex flex-col">
+        <div className="flex flex-col h-full p-6 gap-4">
+          {/* Carte principale */}
+          <Card className="flex-1 flex flex-col min-h-0">
+            <CardHeader className="flex-shrink-0">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-md">Carte de l'activité</CardTitle>
+                </div>
+                </CardHeader>
+            <CardContent className="flex-1 flex flex-col min-h-0">
+              <div className="flex-1 bg-muted/10 border rounded-lg overflow-hidden flex flex-col min-h-0">
+                <div className="p-2 bg-gray-100 border-b flex-shrink-0">
+                  <h3 className="text-lg font-medium text-center">Carte Interactive</h3>
+                </div>
+                <div className="flex-1 min-h-0">
+      {/* Intégration du composant Map */}
+      <CameroonMap/>
+    
+    </div>
+  </div>
+</CardContent>
 
-        {/* Conteneur de la carte */}
-        <div className="w-full h-screen"> {/* Assurez-vous que la carte occupe toute la hauteur */}
-       
-      
-        <Map1/>
-       
+              </Card>
+              
+             
+         
 
-     
-   
+          
         </div>
       </SidebarInset>
     </SidebarProvider>
